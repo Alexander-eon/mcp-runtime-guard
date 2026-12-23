@@ -1,0 +1,10 @@
+logs/
+*.log
+*.jsonl
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.idea/
+.vscode/

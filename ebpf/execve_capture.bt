@@ -1,0 +1,8 @@
+#!/usr/bin/env bpftrace
+// Execve capture v0.1
+// Outputs JSONL per line: ts (ns), pid, comm, filename
+
+tracepoint:syscalls:sys_enter_execve {
+    printf("{\"ts\":%d,\"pid\":%d,\"comm\":\"%s\",\"filename\":\"%s\"}\n",
+        nsecs, pid, comm, str(args->filename));
+}

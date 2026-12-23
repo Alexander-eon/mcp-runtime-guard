@@ -1,0 +1,27 @@
+#!/usr/bin/env bpftrace
+// v0.5: added sendto (UDP/DNS exfil)
+
+tracepoint:syscalls:sys_enter_execve {
+    printf("{\"ts\":%lu,\"pid\":%d,\"ppid\":%d,\"comm\":\"%s\",\"event\":\"execve\",\"filename\":\"%s\"}\n",
+        nsecs, pid, ppid, comm, str(args->filename));
+}
+
+tracepoint:syscalls:sys_enter_openat {
+    printf("{\"ts\":%lu,\"pid\":%d,\"ppid\":%d,\"comm\":\"%s\",\"event\":\"openat\",\"flags\":%d,\"filename\":\"%s\"}\n",
+        nsecs, pid, ppid, comm, args->flags, str(args->filename));
+}
+
+tracepoint:syscalls:sys_enter_connect {
+    printf("{\"ts\":%lu,\"pid\":%d,\"ppid\":%d,\"comm\":\"%s\",\"event\":\"connect\",\"fd\":%d}\n",
+        nsecs, pid, ppid, comm, args->fd);
+}
+
+tracepoint:syscalls:sys_enter_sendto {
+    printf("{\"ts\":%lu,\"pid\":%d,\"ppid\":%d,\"comm\":\"%s\",\"event\":\"sendto\",\"fd\":%d,\"len\":%d}\n",
+        nsecs, pid, ppid, comm, args->fd, args->len);
+}
+
+tracepoint:syscalls:sys_enter_memfd_create {
+    printf("{\"ts\":%lu,\"pid\":%d,\"ppid\":%d,\"comm\":\"%s\",\"event\":\"memfd_create\",\"flags\":%d,\"name\":\"%s\"}\n",
+        nsecs, pid, ppid, comm, args->flags, str(args->uname));
+}

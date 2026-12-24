@@ -219,9 +219,9 @@ Exit code: 1 при находках, 0 на чистом — удобно дл�
 ## 9. Ссылки
 
 - Репозиторий: https://github.com/Alexander-eon/mcp-runtime-guard
-- MVP-отчёт (RU): docs/mvp_report_ru.md
-- MVP-отчёт (EN): docs/mvp_report.md
-- Проблема и решение — экспертам: docs/problem_solution_experts.md
-- Проблема и решение — пользователям: docs/problem_solution_users.md
+- MVP-отчёт (RU): https://github.com/Alexander-eon/mcp-runtime-guard/blob/main/docs/mvp_report_ru.md
+- MVP-отчёт (EN): https://github.com/Alexander-eon/mcp-runtime-guard/blob/main/docs/mvp_report.md
+- Проблема и решение — экспертам: https://github.com/Alexander-eon/mcp-runtime-guard/blob/main/docs/problem_solution_experts.md
+- Проблема и решение — пользователям: https://github.com/Alexander-eon/mcp-runtime-guard/blob/main/docs/problem_solution_users.md
 
 Лицензия: Apache 2.0.
